@@ -5,7 +5,7 @@
 # Everything should go into a win64.cmake equivalent.
 # -----------------------------------------------------------------------------
 
-cmake_minimum_required (VERSION 3.3.2) # Might compile lower, but untested
+cmake_minimum_required (VERSION 3.5) # Might compile lower, but untested
 project (cannonball)
 
 # -----------------------------------------------------------------------------
@@ -246,6 +246,9 @@ endif()
 
 set(BOOST_INCLUDEDIR ${boost_dir})
 find_package(Boost REQUIRED)
+if(NOT BOOST_INCLUDEDIR)
+    set(BOOST_INCLUDEDIR ${Boost_INCLUDE_DIRS} ${Boost_INCLUDE_DIR})
+endif()
 
 set(SDL2_DIR ${sdl2_dir})
 find_package(SDL2 REQUIRED)
